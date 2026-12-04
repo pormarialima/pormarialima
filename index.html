@@ -542,6 +542,14 @@ footer{background:var(--xgd)!important;border-top:3px solid var(--xgold)!importa
 .mk{padding:96px 0 56px!important}.mk .lrow{margin-top:32px!important}
 
 #trabalhos .tab small{display:none}
+
+/* INLINE-PLAY */
+.vc video.ivid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:6}
+.vc.playing{cursor:default}
+.vc.playing::after,.vc.playing .pl,.vc.playing .lb2,.vc.playing .ig{display:none}
+#trabalhos .vw:hover .vc.playing{transform:none}
+.ab-vid.playing{cursor:default;rotate:0deg}
+.ab-vid.playing .ab-cap,.ab-vid.playing .ab-play,.ab-vid.playing .phn-tag{display:none}
 </style></head><body>
 <div id="pg">
 <header class="hd"><a class="lg" href="#inicio">maria lima<b>♥︎</b></a><nav><a href="#sobre">Essa sou eu</a><a href="#trabalhos">Meu trabalho</a><a href="#essencia">Nossa essência</a><a href="#formatos">Formatos</a><a href="#pacotes">Pacotes e valores</a><a class="cta" href="#contato">Bora criar? ↗︎</a></nav><div class="lng" id="lng" role="group" aria-label="Idioma / Language / Idioma"><button type="button" data-l="pt" aria-pressed="true" title="Português">PT</button><button type="button" data-l="en" aria-pressed="false" title="English">EN</button><button type="button" data-l="es" aria-pressed="false" title="Español">ES</button></div></header>
@@ -784,5 +792,22 @@ var z=document.createElement("div");z.className="gzoom";z.innerHTML="<img alt=''
 document.querySelectorAll(".mi").forEach(function(f){f.onclick=function(){var i=f.querySelector("img");z.firstChild.src=i.src;z.firstChild.alt=i.alt;z.classList.add("on")}});
 addEventListener("keydown",function(e){if(e.key==="Escape")z.classList.remove("on")});
 var ph=document.querySelector(".ab-ph");if(ph)ph.addEventListener("mousemove",function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.querySelector(".ab-b1").style.translate=(x*-14)+"px "+(y*-14)+"px";ph.querySelector(".ab-b2").style.translate=(x*18)+"px "+(y*18)+"px"});
+})();
+;/* INLINE-PLAY: vídeos tocam no próprio cartão */(function(){
+var vr=document.getElementById("vrows");if(!vr)return;
+function stopOthers(keep){document.querySelectorAll("video.ivid").forEach(function(v){if(v!==keep)v.pause()})}
+vr.addEventListener("click",function(e){if(e.target.closest("a"))return;var w=e.target.closest(".vw"),c=e.target.closest(".vc")||(w&&w.querySelector(".vc"));if(!c)return;
+ e.stopImmediatePropagation();e.preventDefault();
+ if(c.classList.contains("playing"))return;
+ var src=c.dataset.v;if(!src)return;
+ var old=c.querySelector("video");if(old)old.remove();c.classList.remove("pv");c.removeAttribute("data-v");
+ var v=document.createElement("video");v.className="ivid";v.src=src;v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
+ var im=c.querySelector("img");if(im)v.poster=im.src;
+ c.appendChild(v);c.classList.add("playing");stopOthers(v);
+ v.addEventListener("play",function(){stopOthers(v)});
+ var r=v.play();if(r&&r.catch)r.catch(function(){})},true);
+var ph=document.getElementById("phn");if(ph){var pv=ph.querySelector("video");
+ ph.onclick=function(e){if(ph.classList.contains("playing"))return;ph.classList.add("playing");pv.controls=true;pv.loop=false;pv.muted=false;pv.currentTime=0;stopOthers(pv);pv.classList.add("ivid");var r=pv.play();if(r&&r.catch)r.catch(function(){})};
+ ph.onkeydown=function(e){if(e.key==="Enter")ph.onclick(e)}}
 })();
 </script></body></html>
